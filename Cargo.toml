@@ -2,6 +2,8 @@
 name = "modo_noche"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
+repository = "https://github.com/Nacho-RP/modo_noche"
 
 [dependencies]
 ksni = "0.2"        # StatusNotifierItem (bandeja de KDE) sobre D-Bus, sin Qt ni GTK

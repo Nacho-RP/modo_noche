@@ -1,43 +1,46 @@
 # modo_noche
 
-Cambia entre un aspecto de día y otro de noche en KDE Plasma. La versión Rust
-reside en la bandeja, permite cambiar de modo manualmente y puede hacerlo
-automáticamente según la hora local.
+English | [Español](README.es.md)
 
-También se conserva `modo_noche.py`, la versión anterior con interfaz PyQt5.
-Ambas versiones comparten la configuración de horarios, pero guardan el estado
-actual en ubicaciones diferentes. Conviene ejecutar solo una a la vez.
+Switch between daytime and nighttime appearances in KDE Plasma. This Rust
+application lives in the system tray and supports both manual switching and
+automatic switching based on local time.
 
-## Requisitos de la versión Rust
+The application is implemented entirely in Rust and does not depend on Python
+or PyQt. The old Python implementation is retained only in Git history. The
+current implementation already covers its tray controls, schedules, themes,
+wallpapers, and settings.
 
-- Linux con KDE Plasma, D-Bus de sesión y bandeja StatusNotifierItem.
-- Rust y Cargo actuales; compilación comprobada con Rust 1.100.
-- Un compilador C, `pkg-config` y las cabeceras de D-Bus (`dbus` en Arch Linux
-  o `libdbus-1-dev` en Debian/Ubuntu).
-- `lookandfeeltool` y `plasma-apply-wallpaperimage`, disponibles en `PATH`.
-- `kdialog`, opcional, para cambiar los horarios desde el menú.
+## Requirements
 
-## Preparar temas y fondos
+- Linux with KDE Plasma, a session D-Bus, and a StatusNotifierItem-compatible tray.
+- A current Rust toolchain and Cargo; builds have been checked with Rust 1.100.
+- A C compiler, `pkg-config`, and D-Bus development headers (`dbus` on Arch Linux
+  or `libdbus-1-dev` on Debian/Ubuntu).
+- `lookandfeeltool` and `plasma-apply-wallpaperimage`, available on `PATH`.
+- Optionally, `kdialog` to edit the schedule from the tray menu.
 
-El código utiliza los identificadores de tema global `Claro` y `Oscuro`.
-Comprueba los identificadores instalados con:
+## Set up themes and wallpapers
+
+The code uses the global theme identifiers `Claro` and `Oscuro`. List installed
+theme identifiers with:
 
 ```sh
 lookandfeeltool --list
 ```
 
-Los temas deben existir con esos identificadores. Si tus temas tienen otros,
-adapta las constantes `DAY_THEME` y `NIGHT_THEME` en `src/main.rs` antes de
-compilar. No se incluyen paquetes de temas ni fondos de pantalla.
+Install themes with these identifiers, or change the `DAY_THEME` and
+`NIGHT_THEME` constants in `src/main.rs` before building. Theme packages and
+wallpapers are not included.
 
-Los fondos son opcionales. Se elige un archivo PNG o JPG al azar de:
+Wallpapers are optional. A PNG or JPG file is randomly selected from:
 
 ```text
 ~/.local/share/wallpapers/Claro/
 ~/.local/share/wallpapers/Oscuro/
 ```
 
-## Compilar e instalar
+## Build and install
 
 ```sh
 cargo build --release --locked
@@ -45,21 +48,21 @@ install -d "$HOME/.local/bin"
 install -m 755 target/release/modo_noche "$HOME/.local/bin/modo_noche"
 ```
 
-Añade `~/.local/bin` a `PATH` si es necesario y ejecuta `modo_noche` dentro de
-la sesión Plasma. Para arrancarlo con la sesión, añade el ejecutable a la
-configuración de autoarranque.
+Add `~/.local/bin` to `PATH` if necessary, then run `modo_noche` inside your
+Plasma session. To start it with the session, add the installed executable to
+your autostart settings.
 
-## Uso y configuración
+## Usage and configuration
 
-- Clic izquierdo: alternar entre día y noche.
-- Menú contextual: cambiar de modo, activar el cambio automático, ajustar los
-  horarios con `kdialog` o salir.
-- Por defecto, el día comienza a las 09:00 y la noche a las 18:00; el modo
-  automático está activado y comprueba la hora una vez por minuto.
+- Left-click to toggle between day and night.
+- Open the context menu to select a mode, enable automatic switching, edit the
+  schedule with `kdialog`, or quit.
+- By default, day starts at 09:00 and night starts at 18:00. Automatic switching
+  is enabled and checks local time once a minute.
+- Tray labels and settings dialogs are currently in Spanish.
 
-La versión Rust guarda la configuración en
-`~/.config/modo_noche/config.json` y el estado en
-`~/.config/modo_noche/modo_actual`. Este ejemplo contiene los valores por defecto:
+Configuration is stored in `~/.config/modo_noche/config.json`; the current mode
+is stored in `~/.config/modo_noche/modo_actual`. Default configuration:
 
 ```json
 {
@@ -69,31 +72,35 @@ La versión Rust guarda la configuración en
 }
 ```
 
-Los horarios usan `HH:MM`. Para editar el archivo manualmente, cierra primero
-el programa y vuelve a abrirlo después. Al arrancar con el modo automático
-activo, se aplica inmediatamente el tema correspondiente a la hora.
+Use `HH:MM` for times. To edit the file manually, quit the application first
+and restart it afterwards. When automatic switching is enabled at startup,
+the appropriate theme is applied immediately.
 
-## Versión Python
+## Migrating from the Python version
 
-Necesita Python 3, PyQt5 y las mismas herramientas de Plasma. Se ejecuta con
-`python3 modo_noche.py`. Usa un diálogo Qt para los ajustes y guarda
-`modo_actual` junto al script, por lo que ese directorio debe ser escribible.
+The schedule and automatic-switching preference use the same
+`~/.config/modo_noche/config.json` file, so no conversion is needed. The current
+mode is now stored in `~/.config/modo_noche/modo_actual`; the old version stored
+it next to the script. To preserve this state while automatic switching is
+disabled, copy the old `modo_actual` file to the new location before starting.
+With automatic switching enabled, the schedule is applied at startup.
 
-PyQt se ofrece bajo GPLv3 o licencia comercial de Riverbank. Antes de distribuir
-esta variante hay que resolver la licencia del código y cumplir las condiciones
-aplicables; véase [la información oficial de PyQt](https://www.riverbankcomputing.com/software/pyqt/).
+The settings dialog uses `kdialog` and does not need PyQt. Stop any old instance
+before starting the Rust application, and update autostart to point to the
+installed executable rather than the old script.
 
-## Límites
+## Limitations
 
-Los comandos de Plasma se ejecutan sin comprobar su resultado: si un tema no
-existe o falla una herramienta, el estado guardado puede no coincidir con el
-aspecto real. No se trata de un filtro de temperatura de color ni de brillo.
-El programa no implementa telemetría ni conexiones a Internet; accede a los
-archivos locales indicados y a las herramientas del escritorio.
+Plasma commands currently run without checking their exit status. If a theme
+does not exist or a tool fails, the saved state may differ from the actual
+desktop appearance. This is not a color-temperature or brightness filter.
 
-## Licencia
+The application does not implement telemetry or Internet connections. It
+accesses the local files and desktop tools described above.
 
-La licencia del código propio está pendiente de elección. El proyecto todavía
-no concede una licencia de código abierto. El inventario de dependencias Rust
-y las notas sobre PyQt y bibliotecas del sistema se encuentran en
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## License
+
+The project's own code is licensed under the [MIT License](LICENSE).
+Dependencies and system tools retain their own licenses. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the dependency inventory and
+notes on the historical Python version.

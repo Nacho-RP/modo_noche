@@ -1,14 +1,10 @@
 /target/
-__pycache__/
-*.py[cod]
-.venv/
-venv/
 
-# Estado y preferencias locales de la versión Python
+# Legacy mode state and local preferences
 /modo_actual
 /config.json
 
-# Credenciales, configuración local y archivos temporales
+# Credentials, local settings, and temporary files
 .env
 .env.*
 !.env.example

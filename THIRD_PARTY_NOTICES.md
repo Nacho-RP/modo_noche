@@ -1,22 +1,22 @@
-# Dependencias y licencias de terceros
+# Third-party dependencies and licenses
 
-Inventario revisado el 4 de diciembre de 2026 a partir de `Cargo.lock` y de
-`cargo metadata --locked`. Incluye dependencias transitivas y de otras
-plataformas; no todas se compilan en Linux. Los paquetes se obtienen de crates.io
-y no se incluyen como código fuente ni como binarios en este repositorio.
+Inventory reviewed on 4 December 2026 using `Cargo.lock` and
+`cargo metadata --locked`. This includes transitive dependencies and packages
+for other platforms; not all are built on Linux. Packages are obtained from
+crates.io. Their source and binaries are not bundled in this repository.
 
-## Código propio
+## Project code
 
-El proyecto no tiene una licencia elegida para su código propio. Este inventario
-no concede derechos sobre ese código ni cambia las licencias de terceros.
+The project's own code is licensed under the [MIT License](LICENSE). This does
+not change the licenses of dependencies, desktop tools, or other third-party code.
 
-## Dependencias Rust
+## Rust dependencies
 
-Se reproduce la declaración de licencia de cada versión publicada. `OR` indica
-alternativas; las barras `/` son la notación antigua para alternativas usada por
-algunos paquetes. `AND` exige cumplir ambas licencias indicadas.
+The table reproduces the license declaration of each published version.
+`OR` indicates alternatives; `/` is the older notation used by some packages
+for alternative licenses. `AND` requires compliance with both listed licenses.
 
-| Paquete | Versión | Licencia declarada |
+| Package | Version | Declared license |
 | --- | --- | --- |
 | [ansi_term](https://crates.io/crates/ansi_term/0.12.1) | 0.12.1 | MIT |
 | [atty](https://crates.io/crates/atty/0.2.14) | 0.2.14 | MIT |
@@ -55,26 +55,29 @@ algunos paquetes. `AND` exige cumplir ambas licencias indicadas.
 | [xml-rs](https://crates.io/crates/xml-rs/0.8.29) | 0.8.29 | MIT |
 | [zmij](https://crates.io/crates/zmij/1.0.23) | 1.0.23 | MIT |
 
-## Bibliotecas y recursos del sistema
+## System libraries and resources
 
-`libdbus-sys` enlaza con la biblioteca D-Bus del sistema. La instalación
-inspeccionada declara AFL-2.1 o GPL-2.0-or-later. Las herramientas de Plasma,
-`kdialog` y el icono Breeze `ime-halfwidth` se utilizan desde la instalación
-del usuario; no se redistribuyen aquí. Tampoco se incluyen temas ni fondos.
+`libdbus-sys` links to the system D-Bus library. The inspected installation
+declares AFL-2.1 or GPL-2.0-or-later. Plasma tools, `kdialog`, and the Breeze
+`ime-halfwidth` icon are used from the user's installation; they are not
+redistributed here. Theme packages and wallpapers are not bundled either.
 
-## Variante Python y PyQt5
+## Historical Python prototype
 
-`modo_noche.py` importa PyQt5; no está incluido en el inventario de Cargo.
-Según [Riverbank](https://www.riverbankcomputing.com/software/pyqt/), PyQt se
-ofrece bajo GPLv3 o licencia comercial y no bajo LGPL. Qt tiene sus propias
-condiciones. La licencia de la variante Python debe resolverse antes de su
-distribución; no consta una licencia comercial en este proyecto.
+Earlier Git revisions contain a Python prototype importing PyQt5. It is not
+included in the current source tree or Rust build, and the current application
+does not depend on Python or PyQt. No PyQt or Qt source or binaries are bundled
+in those historical revisions.
 
-## Redistribución
+If you use or distribute the historical variant, PyQt has its own licensing
+conditions: [Riverbank](https://www.riverbankcomputing.com/software/pyqt/)
+offers it under GPLv3 or a commercial license, not LGPL. Qt has separate
+conditions. The MIT license for the project's own code does not relicense PyQt.
 
-No se han detectado dependencias Rust sin declaración de licencia. Este
-inventario es una revisión de las declaraciones de los paquetes, no una
-certificación de autoría. Antes de publicar binarios o incorporar fuentes de
-terceros, deben reunirse los textos, atribuciones y avisos aplicables a la
-configuración distribuida, incluidas las condiciones adicionales de Unicode.
-Mantener el repositorio privado no sustituye al cumplimiento de esas licencias.
+## Redistribution
+
+No Rust dependencies without a license declaration were found. This inventory
+reviews package declarations; it is not an authorship certification. Before
+publishing binaries or bundling third-party sources, collect the applicable
+license texts, copyright notices, and attributions for the actual distribution,
+including the additional Unicode notices.
