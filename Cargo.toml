@@ -1,0 +1,16 @@
+[package]
+name = "modo_noche"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ksni = "0.2"        # StatusNotifierItem (bandeja de KDE) sobre D-Bus, sin Qt ni GTK
+serde_json = "1"    # Lectura/escritura de config.json
+libc = "0.2"        # Hora local (localtime_r) sin arrastrar chrono
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

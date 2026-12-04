@@ -1,0 +1,20 @@
+/target/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Estado y preferencias locales de la versión Python
+/modo_actual
+/config.json
+
+# Credenciales, configuración local y archivos temporales
+.env
+.env.*
+!.env.example
+*.log
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/
